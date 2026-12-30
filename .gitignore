@@ -2,5 +2,7 @@ node_modules/
 public/data/*
 !public/data/map.json
 !public/data/feeds.json
+!public/data/globe.json
+!public/data/globe.bin
 .DS_Store
 .claude/

@@ -1,9 +1,9 @@
 # Collects fresh data and publishes the site on GitHub Pages, without needing any computer of yours to be on.
 name: Collect and publish
 on:
+  schedule: [{ cron: '7,27,47 * * * *' }]
   workflow_dispatch:
-  # To publish by itself every 20 minutes, turn on GitHub Pages and add:
-  # schedule: [{ cron: '7,27,47 * * * *' }]
+  push: { branches: [main] }
 permissions: { contents: read, pages: write, id-token: write }
 concurrency: { group: pages, cancel-in-progress: false }
 jobs:
