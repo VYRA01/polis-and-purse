@@ -1,0 +1,25 @@
+# Collects fresh data and publishes the site on GitHub Pages, without needing any computer of yours to be on.
+name: Collect and publish
+on:
+  workflow_dispatch:
+  # To publish by itself every 20 minutes, turn on GitHub Pages and add:
+  # schedule: [{ cron: '7,27,47 * * * *' }]
+permissions: { contents: read, pages: write, id-token: write }
+concurrency: { group: pages, cancel-in-progress: false }
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: { name: github-pages, url: '${{ steps.d.outputs.page_url }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      # Keeps the last good data, so a source that fails never leaves a hole.
+      - uses: actions/cache@v4
+        with: { path: public/data, key: 'data-${{ github.run_id }}', restore-keys: data- }
+      - run: git checkout -- public/data && node --test && node collect/run.mjs all
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: public }
+      - id: d
+        uses: actions/deploy-pages@v4

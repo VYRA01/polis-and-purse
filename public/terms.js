@@ -1,0 +1,28 @@
+// [term, group, explanation, link to read more, related indicator id]
+const w = p => 'https://en.wikipedia.org/wiki/' + p;
+export const TERMS = [
+  ['GDP', 'Economy', 'Gross domestic product. The value of all goods and services produced in a country in a year. It says how big the economy is, not how well people live or how evenly money is shared.', w('Gross_domestic_product'), 'gdp'],
+  ['Purchasing power parity', 'Economy', 'A way to compare incomes fairly. A coffee or a flat costs less in some countries, so the same number of dollars buys more there. PPP figures correct for that.', w('Purchasing_power_parity'), 'gdpppp'],
+  ['Inflation', 'Economy', 'How fast prices rise. If inflation is 4%, a basket of shopping that cost 100 a year ago costs 104 now. When inflation falls, prices usually still rise, only more slowly.', w('Inflation'), 'inflation'],
+  ['Recession', 'Economy', 'A period when the economy shrinks. News reports often use two quarters of falling GDP in a row. In the United States a committee of economists decides, using more than GDP.', w('Recession'), 'growth'],
+  ['Policy interest rate', 'Economy', 'The rate a central bank sets for banks. It feeds through to mortgages, loans and savings. Higher rates tend to cool inflation, and tend to slow growth too.', w('Monetary_policy'), null, '#/money'],
+  ['Central bank', 'Economy', 'The institution that manages a currency and sets its interest rate, such as the European Central Bank or the National Bank of Poland. Many are kept independent from the government.', w('Central_bank'), null, '#/money'],
+  ['Government bond and yield', 'Economy', 'A bond is a loan to a government. The yield is the yearly return a buyer gets. When investors worry about a government, or expect higher inflation, they ask for a higher yield.', w('Government_bond'), null, '#/money'],
+  ['Deficit and debt', 'Economy', 'The deficit is how much more a government spends than it collects in one year. The debt is everything it still owes from all years together.', w('Government_debt'), 'debt'],
+  ['Current account', 'Economy', 'A record of money coming in and going out through trade, income and transfers. A deficit is not always bad: growing countries often borrow from abroad to invest.', w('Current_account_(balance_of_payments)'), 'account'],
+  ['Tariff', 'Economy', 'A tax on imported goods. The importer pays it at the border. How much of it ends up in shop prices depends on the product and the market.', w('Tariff'), 'imports'],
+  ['Exchange rate', 'Economy', 'What one currency costs in another. A weaker currency makes imports dearer at home and exports cheaper for buyers abroad.', w('Exchange_rate'), null, '#/money'],
+  ['Gini coefficient', 'Economy', 'One number for inequality. At 0 everyone has the same income. At 100 one person has all of it. Most countries fall between 25 and 60.', w('Gini_coefficient'), 'gini'],
+  ['Parliamentary system', 'Politics', 'Voters elect a parliament, and the government needs its support to stay in office. The head of government is usually called a prime minister or chancellor.', w('Parliamentary_system'), null, '#/leaders'],
+  ['Presidential system', 'Politics', 'Voters choose a president who runs the government for a fixed term and does not depend on parliament to stay in office, as in the United States.', w('Presidential_system'), null, '#/leaders'],
+  ['Semi-presidential system', 'Politics', 'A president elected by voters shares power with a prime minister who answers to parliament, as in France. How the power is split differs a lot between countries.', w('Semi-presidential_republic'), null, '#/leaders'],
+  ['Electoral democracy', 'Politics', 'A country with free and fair elections in which several parties compete. A liberal democracy adds strong courts, equal laws and limits on what the government can do.', w('Democracy_indices'), 'regime'],
+  ['Autocracy', 'Politics', 'Rule by one person or a small group. In an electoral autocracy, elections are held but are not free or fair. In a closed one, voters cannot choose the leader at all.', w('Autocracy'), 'regime'],
+  ['Rule of law', 'Politics', 'The idea that laws apply to everyone, including those in power, and that independent courts can enforce them.', w('Rule_of_law'), 'law'],
+  ['Coalition', 'Politics', 'Two or more parties governing together, because none has a majority alone. They usually sign an agreement on what they will do.', w('Coalition_government'), null, '#/elections'],
+  ['Proportional representation', 'Politics', 'Parties get seats roughly in line with their share of votes. In first past the post, used in Britain, the candidate with the most votes in each area wins the seat.', w('Proportional_representation'), null, '#/elections'],
+  ['Referendum', 'Politics', 'A vote in which citizens decide on one question directly. Some are binding and some are only advice to the government.', w('Referendum'), null, '#/elections'],
+  ['Sanctions', 'Politics', 'Limits on trade, money or travel used to put pressure on a country, company or person without using force.', w('International_sanctions'), null, '#/news'],
+  ['Veto', 'Politics', 'The power to block a decision alone. The five permanent members of the UN Security Council have it: China, France, Russia, the United Kingdom and the United States.', w('United_Nations_Security_Council_veto_power'), null, '#/news'],
+  ['European Commission', 'Politics', 'The body that proposes EU laws and checks they are followed. The European Parliament and the Council, made up of national ministers, decide on them.', w('European_Commission'), null, '#/news'],
+];

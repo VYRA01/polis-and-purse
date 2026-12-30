@@ -1,0 +1,6 @@
+node_modules/
+public/data/*
+!public/data/map.json
+!public/data/feeds.json
+.DS_Store
+.claude/
