@@ -18,7 +18,14 @@ jobs:
       # Keeps the last good data, so a source that fails never leaves a hole.
       - uses: actions/cache@v4
         with: { path: public/data, key: 'data-${{ github.run_id }}', restore-keys: data- }
-      - run: git checkout -- public/data && node --test && node collect/run.mjs all
+      - run: git checkout -- public/data && node --test test/parsers.test.mjs
+      - run: node collect/run.mjs all
+      # Never publish a site with a whole section missing.
+      - run: cd public/data && for f in news markets politics world status; do test -s $f.json || { echo "::error::$f.json is missing"; exit 1; }; done
+      # Compares our figures with the sources; needs the collected data. A source being down must not stop the news.
+      - run: node --test test/live.mjs
+        if: github.event_name != 'schedule'
+        continue-on-error: true
       - uses: actions/upload-pages-artifact@v3
         with: { path: public }
       - id: d
